@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "DepotFlow — Gestion Gaz & Eau",
+  "short_name": "DepotFlow",
+  "description": "Application installable uniquement en PWA pour la gestion des dépôts de gaz et d'eau en Côte d'Ivoire : ventes, stock, consignes, crédits, livraisons et caisse.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "prefer_related_applications": false,
+  "orientation": "portrait",
+  "lang": "fr",
+  "theme_color": "#0B5FFF",
+  "background_color": "#F8FAFC",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

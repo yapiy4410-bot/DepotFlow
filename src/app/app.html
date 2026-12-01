@@ -1,0 +1,152 @@
+@if (boundary.fatalError()) {
+  <div class="fixed inset-0 z-[100] bg-slate-50 dark:bg-slate-950 overflow-y-auto touch-scroll flex flex-col items-center justify-center p-4 pt-safe pb-safe px-safe">
+    <div class="my-auto max-w-md w-full rounded-2xl border border-[#DC2626]/30 bg-white dark:bg-slate-900 p-6 space-y-4 text-center shadow-xl">
+      <div class="w-12 h-12 rounded-xl bg-[#DC2626]/12 text-[#DC2626] mx-auto flex items-center justify-center">
+        <mat-icon>error_outline</mat-icon>
+      </div>
+      <h1 class="text-lg font-bold text-slate-900 dark:text-white">
+        Une erreur inattendue est survenue
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        {{ boundary.fatalError()!.message }}
+      </p>
+      <div class="flex gap-2 justify-center pt-2">
+        <button
+          type="button"
+          (click)="boundary.clear()"
+          class="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 min-h-[44px] text-sm font-medium"
+        >
+          Fermer
+        </button>
+        <button
+          type="button"
+          (click)="reloadPage()"
+          class="rounded-xl bg-[#0B5FFF] text-white px-4 py-2.5 min-h-[44px] text-sm font-semibold"
+        >
+          Recharger l'application
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- PWA-Only Browser Install Gate (shown in direct browser tabs outside standalone PWA mode) -->
+@if (pwa.showBrowserGate()) {
+  <div class="fixed inset-0 z-[90] bg-slate-50 dark:bg-slate-950 overflow-y-auto touch-scroll flex flex-col items-center justify-center p-4 pt-safe pb-safe px-safe">
+    <div class="my-auto max-w-lg w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-5 shadow-xl">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-[#0B5FFF] text-white flex items-center justify-center font-display font-bold text-xl">
+            D
+          </div>
+          <div>
+            <div class="font-display font-bold text-lg text-slate-900 dark:text-white">DepotFlow</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Gestion Dépôt Gaz & Eau</div>
+          </div>
+        </div>
+        <span class="rounded-lg bg-[#0B5FFF]/10 text-[#0B5FFF] dark:text-[#60A5FA] px-2.5 py-1 text-xs font-semibold">
+          PWA uniquement
+        </span>
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">
+          Installez l'application en PWA pour continuer
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          DepotFlow est téléchargeable <strong>uniquement en application web progressive (PWA)</strong> — aucun fichier APK ni boutique d'applications requis. Profitez du lancement depuis votre écran d'accueil et du mode hors ligne.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="pwa.promptInstall()"
+        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B5FFF] hover:bg-[#094ED4] text-white font-semibold py-3 px-5 min-h-[48px] text-sm transition-colors"
+      >
+        <mat-icon class="!text-[20px] !w-[20px] !h-[20px]">install_mobile</mat-icon>
+        <span>{{ pwa.canInstallNative() ? "Installer l'application maintenant (PWA)" : "Installer DepotFlow en PWA" }}</span>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300 pt-1">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-1">
+          <div class="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[#0B5FFF]">android</mat-icon>
+            <span>Android / Chrome / Edge</span>
+          </div>
+          <p>Appuyez sur le bouton ci-dessus ou sur le menu <strong>⋮</strong> puis <strong>Installer l'application</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-1">
+          <div class="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[#0B5FFF]">phone_iphone</mat-icon>
+            <span>iPhone / iPad (Safari)</span>
+          </div>
+          <p>Appuyez sur <strong>Partager</strong> puis sélectionnez <strong>Sur l'écran d'accueil</strong>.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-3 flex items-center justify-between gap-3">
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">
+          Déjà installée ? Ouvrez DepotFlow depuis votre écran d'accueil.
+        </span>
+        <button
+          type="button"
+          (click)="pwa.bypassBrowserGate()"
+          class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white underline whitespace-nowrap"
+        >
+          Aperçu navigateur
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<router-outlet />
+<app-toast-container />
+
+<!-- Global PWA Install Guide Modal (accessible on /login, Shell, Settings, and Gate) -->
+@if (pwa.showGuideModal()) {
+  <div class="fixed inset-0 z-[110] flex flex-col items-center justify-center overflow-y-auto touch-scroll p-4 pt-safe pb-safe px-safe">
+    <button
+      type="button"
+      aria-label="Fermer le guide d'installation"
+      (click)="pwa.showGuideModal.set(false)"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs cursor-default"
+    ></button>
+    <div class="my-auto relative z-10 w-full max-w-md max-h-[90dvh] overflow-y-auto touch-scroll rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-xl">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#0B5FFF]/10 text-[#0B5FFF] flex items-center justify-center shrink-0">
+          <mat-icon>install_mobile</mat-icon>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+            Installer DepotFlow (PWA uniquement)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Aucun fichier APK requis — installation directe et sécurisée
+          </p>
+        </div>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
+          <div class="font-semibold text-slate-900 dark:text-slate-100">Sur Android (Chrome)</div>
+          <p class="text-xs">Appuyez sur le menu <strong>⋮</strong> en haut à droite, puis sélectionnez <strong>Ajouter à l'écran d'accueil</strong> ou <strong>Installer l'application</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
+          <div class="font-semibold text-slate-900 dark:text-slate-100">Sur iPhone / iPad (Safari)</div>
+          <p class="text-xs">Appuyez sur le bouton <strong>Partager</strong> en bas de l'écran, puis choisissez <strong>Sur l'écran d'accueil</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
+          <div class="font-semibold text-slate-900 dark:text-slate-100">Sur ordinateur (Chrome / Edge)</div>
+          <p class="text-xs">Cliquez sur l'icône <strong>Installer DepotFlow</strong> à droite de la barre d'adresse.</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        (click)="pwa.showGuideModal.set(false)"
+        class="w-full rounded-xl bg-[#0B5FFF] hover:bg-[#094ED4] text-white font-semibold py-2.5 min-h-[44px] text-sm"
+      >
+        Compris
+      </button>
+    </div>
+  </div>
+}

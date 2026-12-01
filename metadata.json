@@ -1,0 +1,6 @@
+{
+  "name": "DepotFlow",
+  "description": "Application web mobile-first PWA pour la gestion des dépôts de gaz et d'eau en Côte d'Ivoire : stock, ventes en FCFA, consignes, crédits clients, livraisons, caisse et assistant IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

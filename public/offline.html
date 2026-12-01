@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DepotFlow — Mode hors ligne</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    p { font-size: 0.925rem; color: #475569; line-height: 1.5; margin: 0 0 20px; }
+    button {
+      background: #0B5FFF;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Connexion réseau indisponible</h1>
+    <p>DepotFlow fonctionne en mode hors ligne prudent avec les derniers stocks et clients en cache. Les nouvelles ventes seront synchronisées dès le retour du réseau.</p>
+    <button onclick="window.location.reload()">Réessayer la connexion</button>
+  </div>
+</body>
+</html>

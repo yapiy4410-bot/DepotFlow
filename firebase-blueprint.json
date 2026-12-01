@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Depot": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 120},
+        "name": {"type": "string", "maxLength": 150},
+        "city": {"type": "string", "maxLength": 100},
+        "address": {"type": "string", "maxLength": 250},
+        "phone": {"type": "string", "maxLength": 30},
+        "is_deleted": {"type": "boolean"},
+        "created_at": {"type": "string", "maxLength": 50}
+      },
+      "required": ["id", "name", "city"]
+    },
+    "Product": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 120},
+        "depot_id": {"type": "string", "maxLength": 120},
+        "name": {"type": "string", "maxLength": 150},
+        "category": {"type": "string", "maxLength": 50},
+        "brand": {"type": "string", "maxLength": 100},
+        "size": {"type": "string", "maxLength": 50},
+        "sale_price": {"type": "number"},
+        "cost_price": {"type": "number"},
+        "deposit_amount": {"type": "number"},
+        "is_returnable": {"type": "boolean"},
+        "qty_full": {"type": "integer"},
+        "qty_empty": {"type": "integer"},
+        "low_stock_threshold": {"type": "integer"},
+        "is_active": {"type": "boolean"},
+        "is_deleted": {"type": "boolean"}
+      },
+      "required": ["id", "depot_id", "name", "sale_price"]
+    },
+    "Sale": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 120},
+        "depot_id": {"type": "string", "maxLength": 120},
+        "number": {"type": "string", "maxLength": 50},
+        "total_due": {"type": "number"},
+        "status": {"type": "string", "maxLength": 30},
+        "is_deleted": {"type": "boolean"}
+      },
+      "required": ["id", "depot_id", "number", "total_due"]
+    },
+    "CertifiedStatement": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "maxLength": 120},
+        "depot_id": {"type": "string", "maxLength": 120},
+        "reference_number": {"type": "string", "maxLength": 50},
+        "verification_code": {"type": "string", "maxLength": 50},
+        "sha256_hash": {"type": "string", "maxLength": 120},
+        "status": {"type": "string", "maxLength": 30},
+        "is_deleted": {"type": "boolean"}
+      },
+      "required": ["id", "depot_id", "reference_number", "verification_code", "sha256_hash"]
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/depots/{depotId}": {
+        "schema": "Depot",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "/depots/{depotId}/products/{productId}": {
+        "schema": "Product",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "/depots/{depotId}/sales/{saleId}": {
+        "schema": "Sale",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "/depots/{depotId}/certifiedStatements/{stmtId}": {
+        "schema": "CertifiedStatement",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      }
+    }
+  }
+}
